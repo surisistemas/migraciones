@@ -656,5 +656,12 @@
       "CREATE INDEX `idx_contable_haber` ON `contable` (`c_haber`, `fecha`)",
       "CREATE INDEX `idx_obras_fact` ON `obras_facturas` (`codfact`, `pventa`, `numero`)"
     ]
+  },
+  {
+    "version": 57,
+    "descripcion": "Agregar stock.cod_cot: el codigo del nomenclador de ARBA por articulo, que es el campo CODIGO_UNICO_PRODUCTO del registro 03 del COT. No se reusa cod_orig2 ni cod_orig3 porque los dos son campos de carga libre en la ficha de articulos (QS_MCB, pagina General, rotulo 'Codigo Origen') y los clientes los usan para codigos de proveedor o de fabrica. varchar(6) porque el nomenclador de ARBA es de 6 digitos exactos. Del lado DBF lo crea actualizatablas.prg con corte 111924 (vVersion 11.1.925).",
+    "sql": [
+      "ALTER TABLE `stock` ADD COLUMN `cod_cot` VARCHAR(6) NULL AFTER `cod_orig3`"
+    ]
   }
 ]
