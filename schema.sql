@@ -7,7 +7,7 @@
 --  Para agregar o cambiar una tabla, tocar schema.json y volver a
 --  correr el generador.
 --
---  Generado: 2026-12-07   (53 tablas + _schema_version)
+--  Generado: 2026-12-13   (57 tablas + _schema_version)
 --  Subir a: github.com/surisistemas/migraciones/schema.sql
 -- ============================================================
 
@@ -1583,6 +1583,34 @@ CREATE TABLE IF NOT EXISTS `pre_d` (
   KEY `idx_sync` (`_sync_estado`,`_eliminado`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- provi
+CREATE TABLE IF NOT EXISTS `provi` (
+  `_id` bigint NOT NULL AUTO_INCREMENT,
+  `provi` varchar(3) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `provincia` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `tasa1` decimal(6,2) DEFAULT NULL,
+  `tasa2` decimal(6,2) DEFAULT NULL,
+  `tasa3` decimal(6,2) DEFAULT NULL,
+  `coefici` decimal(10,4) DEFAULT NULL,
+  `_uuid` char(36) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT (uuid()),
+  `_creado_en` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  `_modificado_en` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  `_sincronizado_en` datetime(3) DEFAULT NULL,
+  `_sync_estado` tinyint(1) NOT NULL DEFAULT '0',
+  `_sync_version` int NOT NULL DEFAULT '1',
+  `_origen` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'MIGRADOR',
+  `_eliminado` tinyint(1) NOT NULL DEFAULT '0',
+  `_eliminado_en` datetime(3) DEFAULT NULL,
+  `_hash` char(32) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `_api_id` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `update_at` datetime DEFAULT NULL,
+  `syncro_at` datetime DEFAULT NULL,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`_id`),
+  KEY `idx_provi_cod` (`provi`),
+  KEY `idx_sync` (`_sync_estado`,`_eliminado`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- qeti_formatos
 CREATE TABLE IF NOT EXISTS `qeti_formatos` (
   `_id` bigint NOT NULL AUTO_INCREMENT,
@@ -1830,6 +1858,74 @@ CREATE TABLE IF NOT EXISTS `rem_d` (
   KEY `idx_sync` (`_sync_estado`,`_eliminado`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- remc
+CREATE TABLE IF NOT EXISTS `remc` (
+  `_id` bigint NOT NULL AUTO_INCREMENT,
+  `fnfact` varchar(14) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ffact` date DEFAULT NULL,
+  `tipo` varchar(1) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `codigo` varchar(4) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `nombre` varchar(150) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `cuit` varchar(13) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `np_oc` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `pendi` varchar(1) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `moneda` varchar(3) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `_uuid` char(36) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT (uuid()),
+  `_creado_en` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  `_modificado_en` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  `_sincronizado_en` datetime(3) DEFAULT NULL,
+  `_sync_estado` tinyint(1) NOT NULL DEFAULT '0',
+  `_sync_version` int NOT NULL DEFAULT '1',
+  `_origen` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'MIGRADOR',
+  `_eliminado` tinyint(1) NOT NULL DEFAULT '0',
+  `_eliminado_en` datetime(3) DEFAULT NULL,
+  `_hash` char(32) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `_api_id` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `update_at` datetime DEFAULT NULL,
+  `syncro_at` datetime DEFAULT NULL,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`_id`),
+  KEY `idx_remc_fnfact` (`fnfact`),
+  KEY `idx_sync` (`_sync_estado`,`_eliminado`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- remc_d
+CREATE TABLE IF NOT EXISTS `remc_d` (
+  `_id` bigint NOT NULL AUTO_INCREMENT,
+  `fnfact` varchar(14) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ffact` date DEFAULT NULL,
+  `tipo` varchar(1) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `codigo` varchar(4) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `fcod` varchar(25) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `fcod_orig` varchar(25) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `cod_orig` varchar(25) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `fdesc` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `unidad` varchar(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `fcant` decimal(12,3) DEFAULT NULL,
+  `menos` decimal(12,3) DEFAULT NULL,
+  `fprec` decimal(15,4) DEFAULT NULL,
+  `ftotal` decimal(15,4) DEFAULT NULL,
+  `pendi` varchar(1) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `moneda` varchar(3) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `_uuid` char(36) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT (uuid()),
+  `_creado_en` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  `_modificado_en` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  `_sincronizado_en` datetime(3) DEFAULT NULL,
+  `_sync_estado` tinyint(1) NOT NULL DEFAULT '0',
+  `_sync_version` int NOT NULL DEFAULT '1',
+  `_origen` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'MIGRADOR',
+  `_eliminado` tinyint(1) NOT NULL DEFAULT '0',
+  `_eliminado_en` datetime(3) DEFAULT NULL,
+  `_hash` char(32) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `_api_id` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `update_at` datetime DEFAULT NULL,
+  `syncro_at` datetime DEFAULT NULL,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`_id`),
+  KEY `idx_remc_d_fnfact` (`fnfact`),
+  KEY `idx_sync` (`_sync_estado`,`_eliminado`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- stock
 CREATE TABLE IF NOT EXISTS `stock` (
   `cod` varchar(25) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
@@ -2019,6 +2115,35 @@ CREATE TABLE IF NOT EXISTS `tarjetas` (
   `syncro_at` datetime DEFAULT NULL,
   `deleted_at` datetime DEFAULT NULL,
   PRIMARY KEY (`_id`),
+  KEY `idx_sync` (`_sync_estado`,`_eliminado`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- transpo
+CREATE TABLE IF NOT EXISTS `transpo` (
+  `_id` bigint NOT NULL AUTO_INCREMENT,
+  `cod_trans` varchar(4) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `transpor` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `cuit` varchar(13) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `direc` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `locali` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `telefono` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `horario` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `_uuid` char(36) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT (uuid()),
+  `_creado_en` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  `_modificado_en` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  `_sincronizado_en` datetime(3) DEFAULT NULL,
+  `_sync_estado` tinyint(1) NOT NULL DEFAULT '0',
+  `_sync_version` int NOT NULL DEFAULT '1',
+  `_origen` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'MIGRADOR',
+  `_eliminado` tinyint(1) NOT NULL DEFAULT '0',
+  `_eliminado_en` datetime(3) DEFAULT NULL,
+  `_hash` char(32) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `_api_id` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `update_at` datetime DEFAULT NULL,
+  `syncro_at` datetime DEFAULT NULL,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`_id`),
+  KEY `idx_transpo_cod` (`cod_trans`),
   KEY `idx_sync` (`_sync_estado`,`_eliminado`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
