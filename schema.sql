@@ -7,7 +7,7 @@
 --  Para agregar o cambiar una tabla, tocar schema.json y volver a
 --  correr el generador.
 --
---  Generado: 2026-12-13   (57 tablas + _schema_version)
+--  Generado: 2026-12-14   (57 tablas + _schema_version)
 --  Subir a: github.com/surisistemas/migraciones/schema.sql
 -- ============================================================
 
@@ -485,16 +485,16 @@ CREATE TABLE IF NOT EXISTS `cheques` (
 -- comision
 CREATE TABLE IF NOT EXISTS `comision` (
   `fcc` date DEFAULT NULL,
-  `debe` decimal(10,2) DEFAULT NULL,
-  `haber` decimal(10,2) DEFAULT NULL,
+  `debe` decimal(15,2) DEFAULT NULL,
+  `haber` decimal(15,2) DEFAULT NULL,
   `saldo` decimal(15,2) DEFAULT NULL,
-  `saldo_reg` decimal(10,2) DEFAULT NULL,
+  `saldo_reg` decimal(15,2) DEFAULT NULL,
   `detalle` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `dolar` DECIMAL(10,4),
   `codigo` varchar(4) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `cod_vend` varchar(4) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `recibo` varchar(7) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `imporeci` decimal(10,2) DEFAULT NULL,
+  `imporeci` decimal(20,2) DEFAULT NULL,
   `ftt` decimal(10,2) DEFAULT NULL,
   `pass` varchar(4) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `_id` bigint NOT NULL AUTO_INCREMENT,
@@ -526,7 +526,7 @@ CREATE TABLE IF NOT EXISTS `comp_i` (
   `cod_orig` varchar(25) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `fecha` date DEFAULT NULL,
   `moneda` varchar(3) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `dolar` decimal(7,4) DEFAULT NULL,
+  `dolar` decimal(15,4) DEFAULT NULL,
   `codigo` varchar(4) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `comprob` varchar(1) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `tipo` varchar(1) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
@@ -601,7 +601,7 @@ CREATE TABLE IF NOT EXISTS `compras` (
   `reib16` decimal(10,2) DEFAULT NULL,
   `reib17` decimal(10,2) DEFAULT NULL,
   `moneda` varchar(3) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `dolar` decimal(7,4) DEFAULT NULL,
+  `dolar` decimal(15,4) DEFAULT NULL,
   `plazo` text COLLATE utf8mb4_unicode_ci,
   `lote` decimal(10,0) DEFAULT NULL,
   `provi` varchar(3) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
